@@ -5,6 +5,9 @@ Yes, this was vibecoded and you could do it too :)
 A Chrome extension that summarizes the YouTube video you are watching. It reads the video's transcript from the page and sends it to your localClaude Code CLI through Chrome native messaging. The extension has no server of its own and needs no API key.
 
 ![Architecture](images/architecture.png)
+![Screencap](images/screencap.png)
+
+
 
 ## Requirements
 
