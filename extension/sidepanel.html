@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>YouTube Transcript Summary</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+    <script type="module" src="sidepanel.js"></script>
+  </head>
+  <body>
+    <main class="panel">
+      <header class="video">
+        <div class="header-row">
+          <p class="eyebrow">Video summary</p>
+          <fieldset id="font-size" class="size-picker">
+            <legend class="visually-hidden">Text size</legend>
+            <label><input type="radio" name="font-size" value="small" />Small</label>
+            <label><input type="radio" name="font-size" value="medium" />Medium</label>
+            <label><input type="radio" name="font-size" value="large" />Large</label>
+          </fieldset>
+        </div>
+        <h1 id="video-title" class="video-title" hidden></h1>
+      </header>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="summarize-button" class="button primary" type="button" hidden>Summarize</button>
+        <button id="stop-button" class="button" type="button" hidden>Stop</button>
+        <button id="copy-button" class="button" type="button" hidden>Copy</button>
+      </div>
+
+      <section id="error" class="error" role="alert" hidden>
+        <p id="error-message" class="error-message"></p>
+        <div id="setup" hidden>
+          <p class="error-hint">Install the native host from the project folder, then try again:</p>
+          <pre class="command"><code id="setup-command"></code></pre>
+        </div>
+      </section>
+
+      <article id="summary" class="summary" hidden></article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="60" y="86" font-size="40" font-weight="700" fill="#0F172A">YouTube summaries, powered by the CLI you already have</text>
+  <text x="60" y="126" font-size="21" fill="#475569">A Chrome extension with no server and no API key. It hands the work to your local Claude Code CLI over Chrome native messaging.</text>
+
+  <!-- Zones -->
+  <rect x="50" y="170" width="510" height="590" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="80" y="208" font-size="15" font-weight="700" letter-spacing="2" fill="#2563EB">CHROME</text>
+  <rect x="690" y="170" width="480" height="590" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="720" y="208" font-size="15" font-weight="700" letter-spacing="2" fill="#0D9488">YOUR MAC</text>
+  <rect x="1290" y="170" width="260" height="590" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="1320" y="208" font-size="15" font-weight="700" letter-spacing="2" fill="#C2410C">CLOUD</text>
+
+  <!-- Box: YouTube page -->
+  <g filter="url(#sh)">
+    <rect x="80" y="240" width="450" height="170" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="80" y="240" width="8" height="170" rx="4" fill="#2563EB"/>
+  </g>
+  <text x="110" y="282" font-size="23" font-weight="700" fill="#0F172A">YouTube watch page</text>
+  <text x="110" y="318" font-size="17" fill="#475569">An injected script calls YouTube's own</text>
+  <text x="110" y="342" font-size="17" fill="#475569">transcript endpoint with the page's session</text>
+  <text x="110" y="378" font-size="15" fill="#2563EB" font-family="'SF Mono', Menlo, monospace">chapters + [m:ss] timestamps</text>
+
+  <!-- Box: Side panel -->
+  <g filter="url(#sh)">
+    <rect x="80" y="520" width="450" height="190" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="80" y="520" width="8" height="190" rx="4" fill="#2563EB"/>
+  </g>
+  <text x="110" y="562" font-size="23" font-weight="700" fill="#0F172A">Extension side panel</text>
+  <text x="110" y="598" font-size="17" fill="#475569">Parses the transcript, sends it to the host</text>
+  <text x="110" y="622" font-size="17" fill="#475569">and renders the summary as it streams in</text>
+  <text x="110" y="658" font-size="15" fill="#2563EB" font-family="'SF Mono', Menlo, monospace">safe Markdown, no innerHTML</text>
+  <text x="110" y="684" font-size="15" fill="#2563EB" font-family="'SF Mono', Menlo, monospace">Stop · Copy · text size</text>
+
+  <!-- Arrow 1: page -> panel -->
+  <line x1="305" y1="414" x2="305" y2="514" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+  <circle cx="305" cy="464" r="15" fill="#0F172A"/>
+  <text x="305" y="470" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="332" y="470" font-size="16" fill="#334155">transcript JSON</text>
+
+  <!-- Box: Native host -->
+  <g filter="url(#sh)">
+    <rect x="720" y="520" width="420" height="190" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="720" y="520" width="8" height="190" rx="4" fill="#0D9488"/>
+  </g>
+  <text x="750" y="562" font-size="23" font-weight="700" fill="#0F172A">Native host</text>
+  <text x="890" y="562" font-size="16" fill="#0D9488" font-family="'SF Mono', Menlo, monospace">host.js</text>
+  <text x="750" y="598" font-size="17" fill="#475569">Node process Chrome starts on demand</text>
+  <text x="750" y="622" font-size="17" fill="#475569">Stops claude and cleans up on Stop</text>
+  <text x="750" y="658" font-size="15" fill="#0D9488" font-family="'SF Mono', Menlo, monospace">length-prefixed JSON</text>
+  <text x="750" y="684" font-size="15" fill="#0D9488" font-family="'SF Mono', Menlo, monospace">over stdin / stdout</text>
+
+  <!-- Box: claude CLI -->
+  <g filter="url(#sh)">
+    <rect x="720" y="240" width="420" height="170" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="720" y="240" width="8" height="170" rx="4" fill="#0D9488"/>
+  </g>
+  <text x="750" y="282" font-size="23" font-weight="700" fill="#0F172A">Claude Code CLI</text>
+  <text x="750" y="318" font-size="17" fill="#475569">Runs on your existing Claude login</text>
+  <text x="750" y="342" font-size="17" fill="#475569">Transcript fenced as untrusted input</text>
+  <text x="750" y="378" font-size="15" fill="#0D9488" font-family="'SF Mono', Menlo, monospace">no tools · no MCP · no settings</text>
+
+  <!-- Arrow 3: host -> claude -->
+  <line x1="930" y1="514" x2="930" y2="414" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+  <circle cx="930" cy="464" r="15" fill="#0F172A"/>
+  <text x="930" y="470" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="957" y="470" font-size="16" fill="#334155" font-family="'SF Mono', Menlo, monospace">spawns claude -p</text>
+
+  <!-- Bridge: native messaging -->
+  <rect x="545" y="548" width="160" height="34" rx="17" fill="#EDE9FE"/>
+  <text x="625" y="571" font-size="14" font-weight="700" fill="#6D28D9" text-anchor="middle">NATIVE MESSAGING</text>
+  <line x1="536" y1="612" x2="712" y2="612" stroke="#7C3AED" stroke-width="3" marker-end="url(#ahv)"/>
+  <line x1="712" y1="662" x2="536" y2="662" stroke="#7C3AED" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ahv)"/>
+  <circle cx="625" cy="612" r="15" fill="#7C3AED"/>
+  <text x="625" y="618" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <circle cx="625" cy="662" r="15" fill="#7C3AED"/>
+  <text x="625" y="668" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="625" y="700" font-size="14" fill="#6D28D9" text-anchor="middle">transcript → / ← live text</text>
+
+  <!-- Box: Claude model -->
+  <g filter="url(#sh)">
+    <rect x="1310" y="240" width="220" height="170" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="1310" y="240" width="8" height="170" rx="4" fill="#C2410C"/>
+  </g>
+  <text x="1338" y="282" font-size="23" font-weight="700" fill="#0F172A">Claude</text>
+  <text x="1338" y="318" font-size="17" fill="#475569">Writes the summary</text>
+  <text x="1338" y="342" font-size="17" fill="#475569">in the video's language</text>
+  <text x="1338" y="378" font-size="15" fill="#C2410C" font-family="'SF Mono', Menlo, monospace">streamed tokens</text>
+
+  <!-- Arrow 4: CLI <-> Claude -->
+  <line x1="1146" y1="300" x2="1304" y2="300" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+  <line x1="1304" y1="350" x2="1146" y2="350" stroke="#334155" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+  <circle cx="1225" cy="325" r="15" fill="#0F172A"/>
+  <text x="1225" y="331" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+
+  <!-- Claude note -->
+  <text x="1310" y="480" font-size="15" fill="#64748B">The only network hop</text>
+  <text x="1310" y="502" font-size="15" fill="#64748B">for the summary. Uses</text>
+  <text x="1310" y="524" font-size="15" fill="#64748B">your Claude plan.</text>
+
+  <!-- Footer chips -->
+  <g font-size="17" font-weight="600">
+    <rect x="50" y="800" width="160" height="44" rx="22" fill="#0F172A"/>
+    <text x="130" y="828" fill="#FFFFFF" text-anchor="middle">No API key</text>
+    <rect x="226" y="800" width="210" height="44" rx="22" fill="#0F172A"/>
+    <text x="331" y="828" fill="#FFFFFF" text-anchor="middle">No backend server</text>
+    <rect x="452" y="800" width="180" height="44" rx="22" fill="#0F172A"/>
+    <text x="542" y="828" fill="#FFFFFF" text-anchor="middle">Live streaming</text>
+  </g>
+  <text x="1550" y="828" font-size="17" fill="#64748B" text-anchor="end">~1,350 lines · 0 npm dependencies · 94 tests</text>
+</svg>
